@@ -88,7 +88,7 @@ HTML_PAGE = """<!doctype html>
     .compat-status { font-size: 11px; font-weight: 600; color: var(--teal); }
     .compat-strip { display: flex; flex-wrap: wrap; gap: 7px; }
     .hw-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 600; color: var(--ink); }
-    .hw-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--teal); }
+    .hw-icon { width: 14px; height: 14px; color: var(--teal); flex-shrink: 0; }
     .hw-role { font-size: 11px; font-weight: 500; color: var(--muted); }
     .hidden { display: none; }
   </style>
@@ -142,10 +142,22 @@ HTML_PAGE = """<!doctype html>
         <span class="compat-status">Direct telemetry bridge</span>
       </div>
       <div class="compat-strip">
-        <span class="hw-badge"><span class="hw-dot"></span>Solarman <span class="hw-role">Inverter</span></span>
-        <span class="hw-badge"><span class="hw-dot"></span>Deye / Sunsynk <span class="hw-role">Hybrid</span></span>
-        <span class="hw-badge"><span class="hw-dot"></span>Tuya CT / DIN <span class="hw-role">Breaker &amp; Load</span></span>
-        <span class="hw-badge"><span class="hw-dot"></span>Victron <span class="hw-role">Inverter/BMS</span></span>
+        <span class="hw-badge">
+          <svg class="hw-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></svg>
+          Solarman <span class="hw-role">Inverter</span>
+        </span>
+        <span class="hw-badge">
+          <svg class="hw-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M2 11h12M6 2l-2 3 2 3M10 8l2 3-2 3"/></svg>
+          Deye / Sunsynk <span class="hw-role">Hybrid</span>
+        </span>
+        <span class="hw-badge">
+          <svg class="hw-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="10" height="12" rx="2"/><path d="M6 6h4v4H6zM8 2v2M8 12v2"/></svg>
+          Tuya CT / DIN <span class="hw-role">Breaker &amp; Load</span>
+        </span>
+        <span class="hw-badge">
+          <svg class="hw-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5L8 12.5l5.5-9"/><path d="M6 3.5L8 7l2-3.5"/></svg>
+          Victron <span class="hw-role">Inverter/BMS</span>
+        </span>
       </div>
     </footer>
   </div>
