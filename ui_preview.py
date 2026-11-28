@@ -49,75 +49,105 @@ HTML_PAGE = """<!doctype html>
     :root {
       --bg: #FAF9F6;
       --surface: #FFFFFF;
-      --ink: #0F2421;
-      --muted: #526360;
+      --ink: #0D221F;
+      --muted: #5A6B67;
       --teal: #004D40;
+      --teal-soft: #EBF3F1;
       --lemon: #D4E157;
-      --border: #E3E7E5;
+      --line: #E5E8E6;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding: 14px 16px 24px; }
-    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 4px; }
-    .brand-group { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-    .tagline { font-size: 12px; font-weight: 500; color: var(--muted); }
-    .trust-note { font-size: 11px; color: var(--muted); text-align: right; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
-    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-    .hero-title { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
-    .flow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .node { border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; background: #FCFBF8; }
-    .node-label { font-size: 12px; color: var(--muted); }
-    .node-val { font-size: 18px; font-weight: 700; margin-top: 3px; }
-    .node-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .toggle-bar { display: flex; gap: 6px; background: #E6ECE9; border: 1px solid #D5DDD9; padding: 5px; border-radius: 999px; }
-    .tab-btn { flex: 1; border: 0; border-radius: 999px; padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; color: var(--ink); }
-    .tab-btn.active { background: var(--teal); color: #FFFFFF; }
-    .pill { display: inline-block; background: var(--lemon); color: var(--ink); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
-    .status-line { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; }
-    .sub-line { font-size: 13px; color: var(--muted); margin: 0; }
-    .alert { border-left: 4px solid var(--teal); background: #F4F8F7; padding: 11px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding: 16px; }
+    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 2px 2px 4px; border-bottom: 1px solid var(--line); }
+    .wordmark-wrap { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; padding-bottom: 8px; }
+    .wordmark { position: relative; display: inline-flex; align-items: center; font-size: 23px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--ink); }
+    .wordmark::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 999px; background: var(--teal); margin-left: 2px; transform: translateY(-2px); box-shadow: 0 0 0 2px var(--lemon); }
+    .wordmark-sub { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-left: 1.5px solid var(--lemon); padding-left: 8px; }
+    .sync-pill { font-size: 11px; color: var(--muted); white-space: nowrap; padding-bottom: 8px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
+    .card-meta { font-size: 12px; color: var(--muted); }
+    .flow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .node { background: var(--surface); padding: 12px; }
+    .node.accent { background: var(--teal-soft); }
+    .node-label { font-size: 11px; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); }
+    .node-val { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .node-sub { font-size: 12px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #EFECE6; padding: 4px; border-radius: 12px; border: 1px solid #E2DDD4; }
+    .seg-btn { border: 0; border-radius: 9px; padding: 9px 10px; font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; color: var(--muted); transition: all 0.15s ease; }
+    .seg-btn.active { background: var(--teal); color: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .rate-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--lemon); color: var(--ink); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+    .headline { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.35; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+    .detail { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0; font-variant-numeric: tabular-nums; }
+    .alert-item { padding: 11px 12px; border-radius: 10px; background: #FAF9F6; border: 1px solid var(--line); border-left: 3.5px solid var(--teal); font-size: 13px; line-height: 1.45; color: var(--ink); }
+    .compat-card { background: #F6F5F1; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .compat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .compat-title { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .compat-status { font-size: 11px; font-weight: 600; color: var(--teal); }
+    .compat-strip { display: flex; flex-wrap: wrap; gap: 7px; }
+    .hw-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 600; color: var(--ink); }
+    .hw-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--teal); }
+    .hw-role { font-size: 11px; font-weight: 500; color: var(--muted); }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="topbar">
-      <div class="brand-group">
-        <span class="brand">Kilo</span>
-        <span class="tagline">Watt and Unit Wise</span>
+    <header class="topbar">
+      <div class="wordmark-wrap">
+        <span class="wordmark">Kilo</span>
+        <span class="wordmark-sub">Watt and Unit Wise</span>
       </div>
-      <span class="trust-note">Live telemetry • Est. units</span>
-    </div>
+      <span class="sync-pill">Live feeds • Est. units</span>
+    </header>
 
-    <div class="card">
-      <div class="eyebrow">Live Energy Flow • Hybrid Site</div>
-      <h1 class="hero-title">Power Routing Overview</h1>
+    <section class="card">
+      <div class="card-head">
+        <h1 class="card-title">Live Power Balance</h1>
+        <span class="card-meta">Hybrid site</span>
+      </div>
       <div class="flow-grid" id="flow-grid"></div>
-    </div>
+    </section>
 
-    <div class="toggle-bar" role="tablist">
-      <button class="tab-btn active" id="btn-banda" onclick="switchTab('banda')">Grid &amp; Band A</button>
-      <button class="tab-btn" id="btn-gen" onclick="switchTab('gen')">Battery &amp; Gen Fuel</button>
-    </div>
+    <nav class="seg" aria-label="View mode">
+      <button class="seg-btn active" id="btn-banda" onclick="switchTab('banda')">Grid &amp; Band A</button>
+      <button class="seg-btn" id="btn-gen" onclick="switchTab('gen')">Battery &amp; Gen Fuel</button>
+    </nav>
 
-    <div class="card" id="panel-banda">
-      <span class="pill" id="banda-tariff"></span>
-      <p class="status-line" id="banda-headline"></p>
-      <p class="sub-line" id="banda-sub"></p>
-    </div>
+    <section class="card" id="panel-banda">
+      <span class="rate-tag" id="banda-tariff"></span>
+      <p class="headline" id="banda-headline"></p>
+      <p class="detail" id="banda-sub"></p>
+    </section>
 
-    <div class="card hidden" id="panel-gen">
-      <span class="pill" id="gen-pill"></span>
-      <p class="status-line" id="gen-headline"></p>
-      <p class="sub-line" id="gen-sub"></p>
-    </div>
+    <section class="card hidden" id="panel-gen">
+      <span class="rate-tag" id="gen-pill"></span>
+      <p class="headline" id="gen-headline"></p>
+      <p class="detail" id="gen-sub"></p>
+    </section>
 
-    <div class="card">
-      <div class="eyebrow">Smart Savings &amp; Protection Alerts</div>
+    <section class="card">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2 class="card-title">What Needs Attention</h2>
+        <span class="card-meta">Actionable</span>
+      </div>
       <div id="alerts-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-    </div>
+    </section>
+
+    <footer class="compat-card" aria-label="Compatible hardware">
+      <div class="compat-top">
+        <span class="compat-title">Works With Inverters &amp; Smart Breakers</span>
+        <span class="compat-status">Direct telemetry bridge</span>
+      </div>
+      <div class="compat-strip">
+        <span class="hw-badge"><span class="hw-dot"></span>Solarman <span class="hw-role">Inverter</span></span>
+        <span class="hw-badge"><span class="hw-dot"></span>Deye / Sunsynk <span class="hw-role">Hybrid</span></span>
+        <span class="hw-badge"><span class="hw-dot"></span>Tuya CT / DIN <span class="hw-role">Breaker &amp; Load</span></span>
+        <span class="hw-badge"><span class="hw-dot"></span>Victron <span class="hw-role">Inverter/BMS</span></span>
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -132,36 +162,36 @@ HTML_PAGE = """<!doctype html>
     }
 
     const f = DATA.flows;
-    let batSub = 'Idle';
+    let batSub = 'Standby';
     if (f.battery_w < -25) {
-      batSub = `Charging • ${Math.abs(f.battery_w)} W`;
+      batSub = 'Charging at ' + Math.abs(f.battery_w) + ' W';
     } else if (f.battery_w > 25) {
-      batSub = `Discharging • ${f.battery_w} W`;
+      batSub = 'Supplying ' + f.battery_w + ' W';
     }
 
     const nodes = [
-      ['Solar PV', `${f.pv_w} W`, 'Live inverter input'],
-      ['Battery', `${f.battery_soc_pct}%`, batSub],
-      ['Grid / Gen', `${f.grid_w} W`, f.grid_present ? `Grid active • ${f.grid_voltage_v} V` : 'Grid offline'],
-      ['Home / Shop Load', `${f.load_w} W`, 'Current draw']
+      ['Solar array', f.pv_w + ' W', 'Inverter DC/AC', false],
+      ['Battery bank', f.battery_soc_pct + '%', batSub, false],
+      ['Grid / Gen', f.grid_w + ' W', f.grid_present ? (f.grid_voltage_v + ' V live') : 'Offline', false],
+      ['Active load', f.load_w + ' W', 'Home & appliances', true]
     ];
-    document.getElementById('flow-grid').innerHTML = nodes.map(([k, v, sub]) =>
-      `<div class="node"><div class="node-label">${k}</div><div class="node-val">${v}</div><div class="node-sub">${sub}</div></div>`
+    document.getElementById('flow-grid').innerHTML = nodes.map(([k, v, sub, accent]) =>
+      '<div class="node' + (accent ? ' accent' : '') + '"><div class="node-label">' + k + '</div><div class="node-val">' + v + '</div><div class="node-sub">' + sub + '</div></div>'
     ).join('');
 
-    document.getElementById('banda-tariff').textContent = `Band A • ₦${DATA.band_a_view.effective_tariff_ngn}/kWh (incl. VAT)`;
+    document.getElementById('banda-tariff').textContent = 'Band A • NGN ' + DATA.band_a_view.effective_tariff_ngn + '/kWh (incl. VAT)';
     document.getElementById('banda-headline').textContent = DATA.band_a_view.status_headline;
-    document.getElementById('banda-sub').textContent = `Est. prepaid credit: ${DATA.band_a_view.remaining_kwh} kWh`;
+    document.getElementById('banda-sub').textContent = 'Estimated meter balance: ' + DATA.band_a_view.remaining_kwh + ' kWh';
 
     const g = DATA.battery_gen_view;
-    document.getElementById('gen-pill').textContent = g.gen_running ? 'Generator Active' : 'Battery Mode';
+    document.getElementById('gen-pill').textContent = g.gen_running ? 'Generator Running' : 'Battery Reserve';
     document.getElementById('gen-headline').textContent = g.status_headline;
     document.getElementById('gen-sub').textContent = g.gen_stats
-      ? `Burn rate: ${g.gen_stats.liters_per_hour} L/hr (₦${g.gen_stats.cost_per_hour_ngn}/hr • ${g.gen_stats.grid_comparison_multiplier}x grid cost)`
-      : `Cell temp: ${g.battery_temp_c ?? 'N/A'}°C`;
+      ? ('Fuel burn: ' + g.gen_stats.liters_per_hour + ' L/hr (NGN ' + g.gen_stats.cost_per_hour_ngn + '/hr • ' + g.gen_stats.grid_comparison_multiplier + 'x grid rate)')
+      : ('Battery cell temp: ' + (g.battery_temp_c ?? 'N/A') + ' C');
 
     document.getElementById('alerts-list').innerHTML = DATA.alerts.map(a =>
-      `<div class="alert">${a.message}</div>`
+      '<div class="alert-item">' + a.message + '</div>'
     ).join('');
   </script>
 </body>
