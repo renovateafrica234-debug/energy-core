@@ -1,8 +1,16 @@
 import asyncio
 import os
 from typing import Any, Dict, List
-import asyncpg
-from dotenv import load_dotenv
+try:
+    import asyncpg
+except ImportError:
+    asyncpg = None
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    def load_dotenv(*args, **kwargs):
+        return None
 from adapters.solarman import SolarmanAdapter
 from adapters.tuya import TuyaClampAdapter
 from models.telemetry import CanonicalTelemetry

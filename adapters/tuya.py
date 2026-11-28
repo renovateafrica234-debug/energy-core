@@ -1,5 +1,8 @@
 from typing import Dict
-from tuya_connector import TuyaOpenAPI
+try:
+    from tuya_connector import TuyaOpenAPI
+except ImportError:
+    TuyaOpenAPI = None
 from models.telemetry import CanonicalTelemetry
 
 

@@ -44,7 +44,7 @@ HTML_PAGE = """<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Energy Core — Live UI Preview</title>
+  <title>Kilo — Watt and Unit Wise</title>
   <style>
     :root {
       --bg: #FAF9F6;
@@ -56,27 +56,41 @@ HTML_PAGE = """<!doctype html>
       --border: #E3E7E5;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding: 20px; }
-    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
-    .eyebrow { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-    .hero-title { font-size: 20px; font-weight: 600; margin: 0 0 16px; }
-    .flow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .node { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #FCFBF8; }
+    body { margin: 0; background: var(--bg); color: var(--ink); padding: 14px 16px 24px; }
+    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 4px; }
+    .brand-group { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .tagline { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .trust-note { font-size: 11px; color: var(--muted); text-align: right; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .hero-title { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+    .flow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .node { border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; background: #FCFBF8; }
     .node-label { font-size: 12px; color: var(--muted); }
-    .node-val { font-size: 20px; font-weight: 700; margin-top: 4px; }
-    .toggle-bar { display: flex; gap: 8px; background: #EEF1EF; padding: 6px; border-radius: 999px; }
-    .tab-btn { flex: 1; border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 600; cursor: pointer; background: transparent; color: var(--muted); }
+    .node-val { font-size: 18px; font-weight: 700; margin-top: 3px; }
+    .node-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .toggle-bar { display: flex; gap: 6px; background: #E6ECE9; border: 1px solid #D5DDD9; padding: 5px; border-radius: 999px; }
+    .tab-btn { flex: 1; border: 0; border-radius: 999px; padding: 9px 12px; font-size: 13px; font-weight: 600; cursor: pointer; background: transparent; color: var(--ink); }
     .tab-btn.active { background: var(--teal); color: #FFFFFF; }
-    .pill { display: inline-block; background: var(--lemon); color: var(--ink); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-    .status-line { font-size: 17px; font-weight: 600; line-height: 1.35; margin: 0 0 8px; }
-    .sub-line { font-size: 14px; color: var(--muted); margin: 0; }
-    .alert { border-left: 4px solid var(--teal); background: #F4F8F7; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.4; }
+    .pill { display: inline-block; background: var(--lemon); color: var(--ink); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .status-line { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; }
+    .sub-line { font-size: 13px; color: var(--muted); margin: 0; }
+    .alert { border-left: 4px solid var(--teal); background: #F4F8F7; padding: 11px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div class="topbar">
+      <div class="brand-group">
+        <span class="brand">Kilo</span>
+        <span class="tagline">Watt and Unit Wise</span>
+      </div>
+      <span class="trust-note">Live telemetry • Est. units</span>
+    </div>
+
     <div class="card">
       <div class="eyebrow">Live Energy Flow • Hybrid Site</div>
       <h1 class="hero-title">Power Routing Overview</h1>
@@ -102,7 +116,7 @@ HTML_PAGE = """<!doctype html>
 
     <div class="card">
       <div class="eyebrow">Smart Savings &amp; Protection Alerts</div>
-      <div id="alerts-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div id="alerts-list" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
   </div>
 
@@ -118,19 +132,26 @@ HTML_PAGE = """<!doctype html>
     }
 
     const f = DATA.flows;
+    let batSub = 'Idle';
+    if (f.battery_w < -25) {
+      batSub = `Charging • ${Math.abs(f.battery_w)} W`;
+    } else if (f.battery_w > 25) {
+      batSub = `Discharging • ${f.battery_w} W`;
+    }
+
     const nodes = [
-      ['Solar PV', `${f.pv_w} W`],
-      ['Battery', `${f.battery_soc_pct}% (${f.battery_w} W)`],
-      ['Grid / Gen', `${f.grid_w} W • ${f.grid_voltage_v} V`],
-      ['Home / Shop Load', `${f.load_w} W`]
+      ['Solar PV', `${f.pv_w} W`, 'Live inverter input'],
+      ['Battery', `${f.battery_soc_pct}%`, batSub],
+      ['Grid / Gen', `${f.grid_w} W`, f.grid_present ? `Grid active • ${f.grid_voltage_v} V` : 'Grid offline'],
+      ['Home / Shop Load', `${f.load_w} W`, 'Current draw']
     ];
-    document.getElementById('flow-grid').innerHTML = nodes.map(([k, v]) =>
-      `<div class="node"><div class="node-label">${k}</div><div class="node-val">${v}</div></div>`
+    document.getElementById('flow-grid').innerHTML = nodes.map(([k, v, sub]) =>
+      `<div class="node"><div class="node-label">${k}</div><div class="node-val">${v}</div><div class="node-sub">${sub}</div></div>`
     ).join('');
 
-    document.getElementById('banda-tariff').textContent = `Band A Effective: ₦${DATA.band_a_view.effective_tariff_ngn}/kWh (incl. VAT)`;
+    document.getElementById('banda-tariff').textContent = `Band A • ₦${DATA.band_a_view.effective_tariff_ngn}/kWh (incl. VAT)`;
     document.getElementById('banda-headline').textContent = DATA.band_a_view.status_headline;
-    document.getElementById('banda-sub').textContent = `Estimated prepaid credit remaining: ${DATA.band_a_view.remaining_kwh} kWh`;
+    document.getElementById('banda-sub').textContent = `Est. prepaid credit: ${DATA.band_a_view.remaining_kwh} kWh`;
 
     const g = DATA.battery_gen_view;
     document.getElementById('gen-pill').textContent = g.gen_running ? 'Generator Active' : 'Battery Mode';
@@ -163,5 +184,5 @@ class PreviewHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", 8080), PreviewHandler)
-    print("UI Preview running at http://127.0.0.1:8080 (Press Ctrl+C to stop)")
+    print("Kilo UI Preview running at http://127.0.0.1:8080 (Press Ctrl+C to stop)")
     server.serve_forever()

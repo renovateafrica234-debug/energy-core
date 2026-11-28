@@ -1,6 +1,9 @@
 import hashlib
 from typing import Any, Dict, Optional
-import httpx
+try:
+    import httpx
+except ImportError:
+    httpx = None
 from models.telemetry import CanonicalTelemetry
 
 
