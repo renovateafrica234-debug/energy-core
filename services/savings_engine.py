@@ -22,7 +22,7 @@ class NigeriaSavingsEngine:
         return round(self.cfg.base_tariff_ngn_per_kwh * (1.0 + self.cfg.vat_rate), 2)
 
     def estimate_generator_fuel_burn(self, gen_load_kw: float) -> Dict[str, Any]:
-        rated_kw = self.cfg.gen_rated_kva * self.cfg.power_factor
+        rated_kw = self.cfg.gen_rated_kva * self.cfg.gen_power_factor
         load_ratio = max(0.0, min(gen_load_kw / rated_kw, 1.1))
 
         full_load_l_per_hr = rated_kw * (0.35 if self.cfg.fuel_type == "petrol" else 0.28)
@@ -69,7 +69,7 @@ class NigeriaSavingsEngine:
         if gen_running:
             gen_stats = self.estimate_generator_fuel_burn(current_gen_kw)
             if gen_stats["load_pct"] < 45.0 and battery_soc_pct < 85.0:
-                optimal_kw = (self.cfg.gen_rated_kva * self.cfg.power_factor) * 0.75
+                optimal_kw = (self.cfg.gen_rated_kva * self.cfg.gen_power_factor) * 0.75
                 optimal_stats = self.estimate_generator_fuel_burn(optimal_kw)
                 savings_per_kwh = gen_stats["effective_cost_per_kwh_ngn"] - optimal_stats["effective_cost_per_kwh_ngn"]
                 alerts.append({
